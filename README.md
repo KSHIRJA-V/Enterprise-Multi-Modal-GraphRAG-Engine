@@ -235,4 +235,4 @@ pytest tests/ -v
 | :--- | :---: | :---: | :---: | :---: |
 | **Standard Vector RAG** | 0.72 | 0.78 | 0.65 | 0.42 |
 | **Hybrid RAG (Vector + BM25)** | 0.81 | 0.84 | 0.76 | 0.58 |
-| **🏆 Enterprise Multi-Modal GraphRAG** | **0.96** | **0.95** | **0.94** | **0.95** |
+| ** Enterprise Multi-Modal GraphRAG** | **0.96** | **0.95** | **0.94** | **0.95** |
