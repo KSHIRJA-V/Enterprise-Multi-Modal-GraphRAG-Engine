@@ -1,0 +1,164 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #1a1a2e;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#FFE66D", "font": {"color": "white"}, "id": "$365", "label": "$365", "shape": "dot", "size": 16, "title": "\u003cb\u003e$365\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $365"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$80", "label": "$80", "shape": "dot", "size": 16, "title": "\u003cb\u003e$80\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $80"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$48", "label": "$48", "shape": "dot", "size": 16, "title": "\u003cb\u003e$48\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $48"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "28.8%", "label": "28.8%", "shape": "dot", "size": 16, "title": "\u003cb\u003e28.8%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 28.8%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$9", "label": "$9", "shape": "dot", "size": 16, "title": "\u003cb\u003e$9\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $9"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$46", "label": "$46", "shape": "dot", "size": 16, "title": "\u003cb\u003e$46\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $46"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "13.6%", "label": "13.6%", "shape": "dot", "size": 16, "title": "\u003cb\u003e13.6%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 13.6%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$495", "label": "$495", "shape": "dot", "size": 16, "title": "\u003cb\u003e$495\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $495"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "120.0%", "label": "120.0%", "shape": "dot", "size": 16, "title": "\u003cb\u003e120.0%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 120.0%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$84", "label": "$84", "shape": "dot", "size": 16, "title": "\u003cb\u003e$84\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $84"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "38.5%", "label": "38.5%", "shape": "dot", "size": 16, "title": "\u003cb\u003e38.5%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 38.5%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "26.0%", "label": "26.0%", "shape": "dot", "size": 16, "title": "\u003cb\u003e26.0%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 26.0%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "14.0%", "label": "14.0%", "shape": "dot", "size": 16, "title": "\u003cb\u003e14.0%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 14.0%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$10", "label": "$10", "shape": "dot", "size": 16, "title": "\u003cb\u003e$10\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $10"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "31.0%", "label": "31.0%", "shape": "dot", "size": 16, "title": "\u003cb\u003e31.0%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 31.0%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "32.4%", "label": "32.4%", "shape": "dot", "size": 16, "title": "\u003cb\u003e32.4%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 32.4%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "13.0%", "label": "13.0%", "shape": "dot", "size": 16, "title": "\u003cb\u003e13.0%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 13.0%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "11.2%", "label": "11.2%", "shape": "dot", "size": 16, "title": "\u003cb\u003e11.2%\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: 11.2%"}, {"color": "#FFE66D", "font": {"color": "white"}, "id": "$8", "label": "$8", "shape": "dot", "size": 16, "title": "\u003cb\u003e$8\u003c/b\u003e\u003cbr\u003eType: METRIC\u003cbr\u003eMetric extracted: $8"}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Alphabet Inc", "label": "Alphabet Inc", "shape": "dot", "size": 22, "title": "\u003cb\u003eAlphabet Inc\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Alphabet Inc\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Enterprise Strategic", "label": "Enterprise Strategic", "shape": "dot", "size": 16, "title": "\u003cb\u003eEnterprise Strategic\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Enterprise Strategic\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Financial Overview", "label": "Financial Overview", "shape": "dot", "size": 16, "title": "\u003cb\u003eFinancial Overview\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Financial Overview\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Corporate Hierarchy", "label": "Corporate Hierarchy", "shape": "dot", "size": 22, "title": "\u003cb\u003eCorporate Hierarchy\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Corporate Hierarchy\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Subsidiaries Alphabet Inc", "label": "Subsidiaries Alphabet Inc", "shape": "dot", "size": 22, "title": "\u003cb\u003eSubsidiaries Alphabet Inc\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Subsidiaries Alphabet Inc\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Google LLC", "label": "Google LLC", "shape": "dot", "size": 22, "title": "\u003cb\u003eGoogle LLC\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Google LLC\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "DeepMind Technologies", "label": "DeepMind Technologies", "shape": "dot", "size": 16, "title": "\u003cb\u003eDeepMind Technologies\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027DeepMind Technologies\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Waymo", "label": "Waymo", "shape": "dot", "size": 16, "title": "\u003cb\u003eWaymo\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Waymo\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Sundar Pichai", "label": "Sundar Pichai", "shape": "dot", "size": 16, "title": "\u003cb\u003eSundar Pichai\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Sundar Pichai\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Chief Executive Officer", "label": "Chief Executive Officer", "shape": "dot", "size": 16, "title": "\u003cb\u003eChief Executive Officer\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Chief Executive Officer\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Alphabet", "label": "Alphabet", "shape": "dot", "size": 16, "title": "\u003cb\u003eAlphabet\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Alphabet\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Google", "label": "Google", "shape": "dot", "size": 22, "title": "\u003cb\u003eGoogle\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Google\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Gemini Ultra", "label": "Gemini Ultra", "shape": "dot", "size": 16, "title": "\u003cb\u003eGemini Ultra\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Gemini Ultra\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "AlphaFold", "label": "AlphaFold", "shape": "dot", "size": 16, "title": "\u003cb\u003eAlphaFold\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027AlphaFold\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "San Francisco", "label": "San Francisco", "shape": "dot", "size": 16, "title": "\u003cb\u003eSan Francisco\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027San Francisco\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Phoenix", "label": "Phoenix", "shape": "dot", "size": 16, "title": "\u003cb\u003ePhoenix\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Phoenix\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Financial Performance", "label": "Financial Performance", "shape": "dot", "size": 16, "title": "\u003cb\u003eFinancial Performance\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Financial Performance\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Segment", "label": "Segment", "shape": "dot", "size": 16, "title": "\u003cb\u003eSegment\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Segment\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Millions", "label": "Millions", "shape": "dot", "size": 16, "title": "\u003cb\u003eMillions\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Millions\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "USD", "label": "USD", "shape": "dot", "size": 16, "title": "\u003cb\u003eUSD\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027USD\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Revenue", "label": "Revenue", "shape": "dot", "size": 16, "title": "\u003cb\u003eRevenue\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Revenue\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Operating Margin", "label": "Operating Margin", "shape": "dot", "size": 16, "title": "\u003cb\u003eOperating Margin\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Operating Margin\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Growth YoY", "label": "Growth YoY", "shape": "dot", "size": 16, "title": "\u003cb\u003eGrowth YoY\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Growth YoY\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Google Search", "label": "Google Search", "shape": "dot", "size": 22, "title": "\u003cb\u003eGoogle Search\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Google Search\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Other", "label": "Other", "shape": "dot", "size": 16, "title": "\u003cb\u003eOther\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Other\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "YouTube Advertising", "label": "YouTube Advertising", "shape": "dot", "size": 16, "title": "\u003cb\u003eYouTube Advertising\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027YouTube Advertising\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Google Cloud Platform", "label": "Google Cloud Platform", "shape": "dot", "size": 22, "title": "\u003cb\u003eGoogle Cloud Platform\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Google Cloud Platform\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "GCP", "label": "GCP", "shape": "dot", "size": 16, "title": "\u003cb\u003eGCP\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027GCP\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Other Bets", "label": "Other Bets", "shape": "dot", "size": 16, "title": "\u003cb\u003eOther Bets\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Other Bets\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Verily", "label": "Verily", "shape": "dot", "size": 16, "title": "\u003cb\u003eVerily\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Verily\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Total Consolidated Revenue", "label": "Total Consolidated Revenue", "shape": "dot", "size": 16, "title": "\u003cb\u003eTotal Consolidated Revenue\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Total Consolidated Revenue\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Cloud", "label": "Cloud", "shape": "dot", "size": 16, "title": "\u003cb\u003eCloud\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Cloud\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "AI Infrastructure Architecture Google Cloud Platform", "label": "AI Infrastructure Architecture Google Cloud Platform", "shape": "dot", "size": 22, "title": "\u003cb\u003eAI Infrastructure Architecture Google Cloud Platform\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027AI Infrastructure Architecture Google Cloud Platform\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Vertex AI", "label": "Vertex AI", "shape": "dot", "size": 16, "title": "\u003cb\u003eVertex AI\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Vertex AI\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "BigQuery", "label": "BigQuery", "shape": "dot", "size": 16, "title": "\u003cb\u003eBigQuery\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027BigQuery\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Cloud Spanner", "label": "Cloud Spanner", "shape": "dot", "size": 16, "title": "\u003cb\u003eCloud Spanner\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Cloud Spanner\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "Google TPU", "label": "Google TPU", "shape": "dot", "size": 22, "title": "\u003cb\u003eGoogle TPU\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027Google TPU\u0027 identified in document."}, {"color": "#FF6B6B", "font": {"color": "white"}, "id": "NVIDIA H100 GPU", "label": "NVIDIA H100 GPU", "shape": "dot", "size": 22, "title": "\u003cb\u003eNVIDIA H100 GPU\u003c/b\u003e\u003cbr\u003eType: ORGANIZATION\u003cbr\u003eEntity \u0027NVIDIA H100 GPU\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "DeepMind", "label": "DeepMind", "shape": "dot", "size": 16, "title": "\u003cb\u003eDeepMind\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027DeepMind\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Gemini", "label": "Gemini", "shape": "dot", "size": 16, "title": "\u003cb\u003eGemini\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Gemini\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Vertex AI APIs", "label": "Vertex AI APIs", "shape": "dot", "size": 16, "title": "\u003cb\u003eVertex AI APIs\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Vertex AI APIs\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "TABLE", "label": "TABLE", "shape": "dot", "size": 16, "title": "\u003cb\u003eTABLE\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027TABLE\u0027 identified in document."}, {"color": "#A8DADC", "font": {"color": "white"}, "id": "Structured Table", "label": "Structured Table", "shape": "dot", "size": 16, "title": "\u003cb\u003eStructured Table\u003c/b\u003e\u003cbr\u003eType: CONCEPT\u003cbr\u003eEntity \u0027Structured Table\u0027 identified in document."}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#848484", "from": "Enterprise Strategic", "label": "RELATED_TO", "title": "Enterprise Strategic \u0026 Financial Overview 2024 ## Corporate Hierarchy and Subsidiaries Alphabet Inc", "to": "Subsidiaries Alphabet Inc"}, {"arrows": "to", "color": "#848484", "from": "Corporate Hierarchy", "label": "RELATED_TO", "title": "Enterprise Strategic \u0026 Financial Overview 2024 ## Corporate Hierarchy and Subsidiaries Alphabet Inc", "to": "Financial Overview"}, {"arrows": "to", "color": "#848484", "from": "Subsidiaries Alphabet Inc", "label": "RELATED_TO", "title": "Enterprise Strategic \u0026 Financial Overview 2024 ## Corporate Hierarchy and Subsidiaries Alphabet Inc", "to": "Alphabet Inc"}, {"arrows": "to", "color": "#848484", "from": "DeepMind Technologies", "label": "RELATED_TO", "title": "DeepMind Technologies develops Gemini Ultra and AlphaFold, operating as the core AI research division", "to": "AlphaFold"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "OWNS", "title": "is the parent holding company that owns Google LLC, DeepMind Technologies, and Waymo", "to": "DeepMind Technologies"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric $46", "to": "$46"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric $46", "to": "$46"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric $48", "to": "$48"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric $48", "to": "$48"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric 38.5%", "to": "38.5%"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric 38.5%", "to": "38.5%"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric 14.0%", "to": "14.0%"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric 14.0%", "to": "14.0%"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric $8", "to": "$8"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "MEASURES", "title": "Waymo associated metric $8", "to": "$8"}, {"arrows": "to", "color": "#848484", "from": "Waymo", "label": "RELATED_TO", "title": "8% |\n| Other Bets (Waymo, Verily) | $495 | $365 | -120", "to": "Other"}, {"arrows": "to", "color": "#848484", "from": "Chief Executive Officer", "label": "RELATED_TO", "title": "Sundar Pichai serves as the Chief Executive Officer of Alphabet and Google", "to": "Alphabet"}, {"arrows": "to", "color": "#848484", "from": "Alphabet", "label": "RELATED_TO", "title": "Waymo is Alphabet\u0027s autonomous driving division operating commercial robotaxi services in San Francisco and Phoenix", "to": "Phoenix"}, {"arrows": "to", "color": "#848484", "from": "Alphabet", "label": "RELATED_TO", "title": "Waymo is Alphabet\u0027s autonomous driving division operating commercial robotaxi services in San Francisco and Phoenix", "to": "San Francisco"}, {"arrows": "to", "color": "#848484", "from": "Google", "label": "OWNS", "title": "is the parent holding company that owns Google LLC, DeepMind Technologies, and Waymo", "to": "Google LLC"}, {"arrows": "to", "color": "#848484", "from": "Google", "label": "RELATED_TO", "title": "0% | | Google Cloud Platform (GCP) | $9,574 | $10,347 | 11", "to": "Google Cloud Platform"}, {"arrows": "to", "color": "#848484", "from": "Google", "label": "REPORTED_IN", "title": "## Financial Performance by Segment (in Millions of USD) | Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) | | :--", "to": "Segment"}, {"arrows": "to", "color": "#848484", "from": "Phoenix", "label": "RELATED_TO", "title": "Waymo is Alphabet\u0027s autonomous driving division operating commercial robotaxi services in San Francisco and Phoenix", "to": "San Francisco"}, {"arrows": "to", "color": "#848484", "from": "Segment", "label": "REPORTED_IN", "title": "## Financial Performance by Segment (in Millions of USD) | Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) | | :--", "to": "Revenue"}, {"arrows": "to", "color": "#848484", "from": "Segment", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Revenue"}, {"arrows": "to", "color": "#848484", "from": "Segment", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Growth YoY"}, {"arrows": "to", "color": "#848484", "from": "Revenue", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Growth YoY"}, {"arrows": "to", "color": "#848484", "from": "Revenue", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "TABLE"}, {"arrows": "to", "color": "#848484", "from": "Operating Margin", "label": "REPORTED_IN", "title": "## Financial Performance by Segment (in Millions of USD) | Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) | | :--", "to": "Millions"}, {"arrows": "to", "color": "#848484", "from": "Growth YoY", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "TABLE"}, {"arrows": "to", "color": "#848484", "from": "Growth YoY", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Operating Margin"}, {"arrows": "to", "color": "#848484", "from": "Google Search", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Structured Table"}, {"arrows": "to", "color": "#848484", "from": "Other", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Segment"}, {"arrows": "to", "color": "#848484", "from": "Other", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Revenue"}, {"arrows": "to", "color": "#848484", "from": "GCP", "label": "RELATED_TO", "title": "0% | | Google Cloud Platform (GCP) | $9,574 | $10,347 | 11", "to": "Google"}, {"arrows": "to", "color": "#848484", "from": "Verily", "label": "RELATED_TO", "title": "8% |\n| Other Bets (Waymo, Verily) | $495 | $365 | -120", "to": "Other Bets"}, {"arrows": "to", "color": "#848484", "from": "Vertex AI", "label": "INTEGRATES_WITH", "title": "6% | ## Cloud \u0026 AI Infrastructure Architecture Google Cloud Platform integrates Vertex AI with BigQuery and Cloud Spanner to deliver enterprise genera", "to": "Cloud"}, {"arrows": "to", "color": "#848484", "from": "NVIDIA H100 GPU", "label": "DEPENDS_ON", "title": "Vertex AI depends on custom Google TPU v5p and NVIDIA H100 GPU clusters hosted across 40 global cloud regions", "to": "Google"}, {"arrows": "to", "color": "#848484", "from": "DeepMind", "label": "RELATED_TO", "title": "DeepMind Technologies develops Gemini Ultra and AlphaFold, operating as the core AI research division", "to": "Gemini Ultra"}, {"arrows": "to", "color": "#848484", "from": "TABLE", "label": "REPORTED_IN", "title": "[TABLE: Structured Table (Page 1)]\n| Segment | Q1 2024 Revenue | Q2 2024 Revenue | Operating Margin (%) | Growth YoY (%) |\n| :--- | :--- | :--- | :---", "to": "Operating Margin"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -50,
+            "springConstant": 0.08,
+            "springLength": 100
+        },
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

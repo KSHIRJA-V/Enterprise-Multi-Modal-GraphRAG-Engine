@@ -1,0 +1,34 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Databases & Cache
+data/cache/*
+!data/cache/.gitkeep
+*.db
+*.sqlite3
+
+# Environment
+.env
+.env.local
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Evaluation Reports & Artifacts
+reports/
+eval_results/
+htmlcov/
+.coverage
+.pytest_cache/
