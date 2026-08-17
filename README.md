@@ -1,4 +1,4 @@
-﻿# 🚀 Enterprise Multi-Modal GraphRAG Engine
+﻿# Enterprise Multi-Modal GraphRAG Engine
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
@@ -11,7 +11,7 @@ An **Enterprise Multi-Modal GraphRAG Engine** that overcomes the critical failur
 
 ---
 
-## 📌 The Problem with Vector-Only RAG
+##  The Problem with Vector-Only RAG
 
 Standard naive RAG breaks down in real-world enterprise scenarios:
 1. **Multi-Hop Blindness**: Cannot connect disconnected facts across multiple documents (e.g., *Parent Company $\rightarrow$ Subsidiary $\rightarrow$ AI Model $\rightarrow$ Infrastructure*).
@@ -21,7 +21,7 @@ Standard naive RAG breaks down in real-world enterprise scenarios:
 
 ---
 
-## 🌟 Key Capabilities & Architecture
+## Key Capabilities & Architecture
 
 ```mermaid
 flowchart TD
@@ -94,7 +94,7 @@ flowchart TD
 
 ---
 
-## 📂 Project Directory Structure
+##  Project Directory Structure
 
 ```
 Enterprise Multi-Modal GraphRAG Engine/
@@ -149,7 +149,7 @@ Enterprise Multi-Modal GraphRAG Engine/
 
 ---
 
-## ⚡ Quick Start
+##  Quick Start
 
 ### 1. Installation
 ```bash
@@ -187,10 +187,10 @@ This script will:
 streamlit run app.py
 ```
 Explore:
-- **📁 Ingestion Studio**: Upload custom PDFs and inspect visual tables and entity triplets.
+- ** Ingestion Studio**: Upload custom PDFs and inspect visual tables and entity triplets.
 - **🕸️ Knowledge Graph**: Interactive 2D/3D physics-based graph explorer with node-link inspection.
-- **💡 Multi-Modal Query Playground**: Ask multi-hop questions and trace agent reasoning steps, citations, and graph paths.
-- **📊 Evaluation Dashboard**: Run real-time Ragas/DeepEval benchmarks with performance radar charts.
+- ** Multi-Modal Query Playground**: Ask multi-hop questions and trace agent reasoning steps, citations, and graph paths.
+- ** Evaluation Dashboard**: Run real-time Ragas/DeepEval benchmarks with performance radar charts.
 
 ---
 
@@ -209,7 +209,7 @@ curl -X POST "http://localhost:8000/api/query" \
 
 ---
 
-## 🐳 Production Deployment with Docker Compose
+##  Production Deployment with Docker Compose
 
 To run enterprise-scale live **Neo4j** (with APOC plugin) and **Qdrant** vector database:
 ```bash
@@ -222,14 +222,14 @@ Set `EXECUTION_MODE=production` in your `.env` file.
 
 ---
 
-## 🧪 Running Automated Tests
+##  Running Automated Tests
 ```bash
 pytest tests/ -v
 ```
 
 ---
 
-## 📊 Empirical Evaluation Summary
+##  Empirical Evaluation Summary
 
 | Strategy | Faithfulness | Answer Relevance | Context Precision | Multi-Hop Accuracy |
 | :--- | :---: | :---: | :---: | :---: |
